@@ -1,0 +1,11 @@
+.env
+.env.*
+**/.env
+**/.env.*
+**/credentials*
+**/*keypair*
+**/*.pem
+**/*secret*
+bb-data/
+**/bb-data/
+.cursor/mcp.json

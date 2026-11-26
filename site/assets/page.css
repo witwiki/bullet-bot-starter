@@ -7,8 +7,8 @@
 @font-face { font-family: "Martian Mono"; font-style: normal; font-weight: 500; font-display: swap; src: url(fonts/martian-mono-500.woff2) format("woff2"); }
 :root {
   color-scheme: dark;
-  --bg: #0D0C0B; --fg: #E3EFFF; --text-2: #8BADB3; --ok: #5FCDB4; --ok-bg: #5FCDB41F;
-  --lime: #E5FF7E; --brand-fg: #0D0C0B; --fill: #E3EFFF0D; --fill-hover: #E3EFFF1A; --line: #E3EFFF1A;
+  --bg: #000000; --fg: #E3EFFF; --text-2: #8BADB3; --ok: #5FCDB4; --ok-bg: #5FCDB41F;
+  --lime: #E5FF7E; --brand-fg: #000000; --fill: #E3EFFF0D; --fill-hover: #E3EFFF1A; --line: #E3EFFF1A;
   --font: Inter, system-ui, sans-serif; --display: "Martian Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; --features: "ss01", "tnum";
   --glass-fill: linear-gradient(180deg, #FFFFFF14, #FFFFFF05); --glass-line: #FFFFFF14;
@@ -18,7 +18,10 @@
   --field-fill: #FFFFFF0A; --focus: 0 0 0 2px #F8FFE1;
   --glow-setup: radial-gradient(closest-side, #E5FF7E38 0%, #E5FF7E0F 40%, transparent 70%);
   --ease-out: cubic-bezier(.2, .8, .2, 1); --press: cubic-bezier(.4, 0, .2, 1);
-  --home-w: 440px; --home-pad: 24px; --home-bar-h: 64px; --home-cta-h: 56px; --home-glass-h: 48px; --icon: 24px;
+  /* Phone-first layout tokens; wider breakpoints override below. */
+  --home-w: 440px; --home-pad: 16px; --home-bar-h: 56px; --home-cta-h: 52px; --home-glass-h: 48px; --icon: 24px;
+  --title-size: clamp(1.5rem, 1.25rem + 1.2vw, 1.875rem); --lead-size: clamp(0.9375rem, 0.9rem + 0.3vw, 1rem);
+  --cta-size: 1rem; --glass-size: 0.9375rem; --title-top: 36px; --actions-top: 28px;
 }
 * { box-sizing: border-box; }
 body { margin: 0; min-height: 100vh; min-height: 100dvh; overflow-x: hidden; background: var(--bg); color: var(--fg);
@@ -31,27 +34,65 @@ button, textarea { font-feature-settings: var(--features); }
                 background: var(--glow-setup); animation: drift 9s ease-in-out infinite; }
 
 main { position: relative; z-index: 1; width: 100%; max-width: var(--home-w); min-height: 100vh; min-height: 100dvh;
-       margin: 0 auto; padding: 0 var(--home-pad) calc(16px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; }
-.topbar { height: var(--home-bar-h); display: flex; align-items: center; flex: none; }
+       margin: 0 auto;
+       padding: 0 max(var(--home-pad), env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) max(var(--home-pad), env(safe-area-inset-left));
+       display: flex; flex-direction: column; }
+.topbar { height: var(--home-bar-h); display: flex; align-items: center; flex: none;
+          padding-top: env(safe-area-inset-top); }
 .topbar svg { width: 55.3px; height: 16px; color: var(--lime); fill: currentColor; display: block; }
 
-h1 { margin: 48px 0 0; font: 500 30px/1.15 var(--display); letter-spacing: -.5px; }
-.lead { margin: 12px 0 0; font-size: 16px; line-height: 1.5; color: var(--text-2); }
+h1 { margin: var(--title-top) 0 0; font: 500 var(--title-size)/1.15 var(--display); letter-spacing: -.5px; }
+.lead { margin: 12px 0 0; font-size: var(--lead-size); line-height: 1.5; color: var(--text-2); }
 .label { margin: 32px 0 8px; font-size: 14px; line-height: 20px; color: var(--text-2); }
 .fine { margin: 12px 0 0; font-size: 13px; line-height: 1.5; color: var(--text-2); }
 .fine a { color: var(--fg); text-decoration: none; border-bottom: 1px solid var(--lime); }
 .fine a:hover { color: var(--lime); }
 
-.actions { margin-top: 32px; display: flex; flex-direction: column; gap: 8px; }
+.actions { margin-top: var(--actions-top); display: flex; flex-direction: column; gap: 8px; }
 /* The one lime action: solid, with a top sheen. */
 .cta, .glass-button { display: flex; align-items: center; justify-content: center; width: 100%; margin: 0; padding: 0 16px;
                       text-decoration: none; cursor: pointer; transition: transform 150ms var(--press); }
 .cta { height: var(--home-cta-h); border: 0; border-radius: 28px; color: var(--brand-fg); background: var(--cta-fill);
-       box-shadow: var(--cta-shadow); font: 600 17px/1 var(--font); }
+       box-shadow: var(--cta-shadow); font: 600 var(--cta-size)/1 var(--font); }
 .glass-button { height: var(--home-glass-h); border-radius: 24px; color: var(--fg); background: var(--glass-fill);
                 border: 1px solid var(--glass-line); box-shadow: var(--glass-shadow);
-                -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); font: 600 15px/1 var(--font); }
+                -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+                font: 600 var(--glass-size)/1 var(--font); }
 .cta:active, .glass-button:active { transform: scale(.97); }
+
+/* Tablet */
+@media (min-width: 768px) {
+  :root {
+    --home-w: 600px; --home-pad: 28px; --home-bar-h: 64px; --home-cta-h: 56px; --home-glass-h: 52px;
+    --title-size: 2rem; --lead-size: 1.0625rem; --cta-size: 1.0625rem; --glass-size: 1rem;
+    --title-top: 48px; --actions-top: 32px;
+  }
+  .actions { flex-direction: row; flex-wrap: wrap; }
+  .actions > .cta, .actions > .glass-button { flex: 1 1 calc(50% - 4px); width: auto; min-width: 200px; }
+}
+
+/* Laptop */
+@media (min-width: 1024px) {
+  :root {
+    --home-w: 720px; --home-pad: 32px; --home-bar-h: 72px; --home-cta-h: 56px; --home-glass-h: 52px;
+    --title-size: 2.25rem; --lead-size: 1.125rem; --cta-size: 1.0625rem; --glass-size: 1rem;
+    --title-top: 56px; --actions-top: 36px;
+  }
+}
+
+/* Desktop */
+@media (min-width: 1280px) {
+  :root {
+    --home-w: 840px; --home-pad: 40px; --home-bar-h: 80px;
+    --title-size: 2.5rem; --lead-size: 1.1875rem; --cta-size: 1.125rem; --glass-size: 1.0625rem;
+    --title-top: 64px; --actions-top: 40px;
+  }
+}
+
+/* Secondary agent option (Claude) below the Cursor default block */
+.secondary { margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--line); }
+.secondary h2.label { margin-top: 0; font: 600 14px/20px var(--font); color: var(--text-2); }
+.secondary .actions { margin-top: 12px; }
 
 /* A value to copy: the text with a copy icon inside its right edge, a tick once copied. */
 .copy { position: relative; }

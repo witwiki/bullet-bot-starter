@@ -1,9 +1,9 @@
 # Run it with Docker
 
-[Deploy with Claude](../README.md#1-get-your-bot) puts your bot on Railway for you. To run it on your
-own server instead, use the bot's public image, `ghcr.io/bulletxyz/bullet-bots` (linux/amd64 and
-linux/arm64). `:latest` follows the newest release; pin a release tag such as `:v<N>` where an
-unplanned upgrade matters.
+[Deploy with Cursor](../README.md#1-get-your-bot) (default) or [Deploy with Claude](../DEPLOY-WITH-CLAUDE.md)
+puts your Solis bot on Railway for you. To run it on your own server instead, use the bot's public
+image, `ghcr.io/bulletxyz/bullet-bots` (linux/amd64 and linux/arm64). `:latest` follows the newest
+release; pin a release tag such as `:v<N>` where an unplanned upgrade matters.
 
 ```sh
 docker run -d --name bb -p 3030:3030 -v bb-data:/data \
@@ -21,21 +21,29 @@ market maker on Bullet mainnet, **on paper**. Until you add the bot's address as
 delegation up without a restart. A delegate can trade your account and never withdraw.
 
 Run it on a server outside the US: the bot's price feeds refuse US servers. Railway's Singapore
-region is where Deploy with Claude puts it.
+region is where agent deploy guides put it.
 
-## Reach it from Claude
+## Reach it from Cursor (default)
 
-Claude, and every sign link the bot sends you, need the bot on a public https address:
+Cursor, Claude, and every sign link the bot sends you, need the bot on a public https address:
 
 1. Put it behind https on a hostname you control (a reverse proxy such as Caddy) and set
    `BB_PUBLIC_HOST=<that hostname>`. Have the proxy overwrite one header with the caller's address
    and name it in `BB_TRUSTED_CLIENT_IP_HEADER` (Caddy: `header_up X-Real-IP {remote_host}`, then
    `X-Real-IP`). The proxy must be the only way to the bot.
+2. In Cursor: add an MCP HTTP server (display name **Solis Bot**) with URL `https://<hostname>/mcp`.
+   Copy from [`.cursor/mcp.json.example`](../.cursor/mcp.json.example); fill the host locally and
+   never commit a real host/token if the repo is public. Complete wallet / OAuth when prompted.
+   MCP is an **agent** session, not owner — wallet still signs go-live and approvals on the bot page.
+
+## Reach it from Claude
+
+1. Same HTTPS / `BB_PUBLIC_HOST` setup as above.
 2. In Claude: *Settings > Connectors > Add custom connector*, paste `https://<hostname>/mcp`,
    *Connect*, and sign with your wallet. Or open this with your hostname filled in (claude.ai on the
-   web): `https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Bullet%20Bot&connectorUrl=https%3A%2F%2F<hostname>%2Fmcp`
+   web): `https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Solis%20Bot&connectorUrl=https%3A%2F%2F<hostname>%2Fmcp`
 
-Never publish the port over plain http on a public address.
+Never publish the port over plain http on a public address. Never paste private keys into either agent.
 
 ## Variables
 

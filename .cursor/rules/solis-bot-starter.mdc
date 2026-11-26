@@ -1,0 +1,32 @@
+---
+description: Solis bot starter — Cursor default agent path, safety, no secrets
+alwaysApply: true
+---
+
+# Solis bot starter (Cursor)
+
+Product name for users: **Solis**. The Solis bot trades on Bullet perpetuals. Keep technical paths
+(`bb-strategy-sdk`, `ghcr.io/bulletxyz/bullet-bots`, venue URLs) unchanged.
+
+## Agent defaults
+
+- Prefer Cursor / Cursor CLI playbooks: `DEPLOY-WITH-CURSOR.md`,
+  `skills/bullet-wasm-plugin-cursor/SKILL.md`.
+- Claude remains supported: `DEPLOY-WITH-CLAUDE.md`, `skills/bullet-wasm-plugin/SKILL.md` — do not
+  delete or rename them.
+- Follow shared rules in `AGENTS.md`.
+
+## Safety (always)
+
+- Paper first. Never take a strategy live for the owner; wallet signs go-live / approvals / limit raises.
+- Never ask for, accept, store, print or commit: private keys, seed phrases, `.env`, Railway/Render
+  tokens, OAuth secrets, device tokens, or wallet export JSON.
+- Never commit a filled MCP config with a real bot host if the repo is public. Use
+  `.cursor/mcp.json.example` → local gitignored `.cursor/mcp.json`.
+- Show plugin sha256 from `just build` before owner approve.
+- Claim links are private capabilities; do not paste them into public places.
+
+## MCP
+
+- Bot control plane: `https://YOUR_BOT_HOST/mcp` (agent session, not owner).
+- Fallback: bot web page *Add plugin* and signed actions on `/sign`.

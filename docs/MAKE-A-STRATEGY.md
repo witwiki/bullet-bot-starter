@@ -51,8 +51,11 @@ just build my-strategy    # dist/my-strategy.wasm and dist/my-strategy.wasm.sha2
 The same source and toolchain give the same file in any folder, so the same hash. Bump `version`
 in its `Cargo.toml` for every change.
 
-Claude Code can do all of it and upload the plugin to your bot: the
-[bullet-wasm-plugin guide](../skills/bullet-wasm-plugin/SKILL.md).
+Cursor (default) can do all of it and upload the plugin to your Solis bot: the
+[Cursor wasm plugin guide](../skills/bullet-wasm-plugin-cursor/SKILL.md).
+
+Claude Code can do the same: the [Claude wasm plugin guide](../skills/bullet-wasm-plugin/SKILL.md)
+(keep that path; do not remove it).
 
 ## Keep every version safe
 

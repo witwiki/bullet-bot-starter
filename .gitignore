@@ -1,2 +1,9 @@
 target/
 dist/
+.env
+.env.*
+.cursor/mcp.json
+bb-data/
+**/credentials*
+**/*keypair*
+**/*.pem

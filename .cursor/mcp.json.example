@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "solis-bot": {
+      "url": "https://YOUR_BOT_HOST/mcp"
+    }
+  }
+}

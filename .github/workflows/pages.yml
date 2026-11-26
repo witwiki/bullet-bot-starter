@@ -1,5 +1,6 @@
-# Publishes site/ to GitHub Pages. GitHub strips claude:// links from rendered Markdown, so the
-# README's buttons point at site/deploy/ and site/build/, https pages that open claude:// for the visitor.
+# Publishes site/ to GitHub Pages. Deploy/build pages default to Cursor copy-prompts; Claude Code
+# remains a secondary option (claude:// / claude.ai links). GitHub strips claude:// from Markdown,
+# so the README points at site/deploy/ and site/build/.
 name: Pages
 
 on:

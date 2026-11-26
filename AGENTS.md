@@ -1,7 +1,9 @@
-# bullet-bot-starter
+# bullet-bot-starter (Solis)
 
-Strategies for the Bullet bot (`bb`), built into WASM components (`wasm32-wasip2`) a bot runs as
-plugins, and the docs for setting the bot up. No crate here depends on the bot.
+Strategies for the **Solis** bot (`bb`), built into WASM components (`wasm32-wasip2`) a bot runs as
+plugins, and the docs for setting the bot up. No crate here depends on the bot. User-facing product
+name is Solis; the bot trades on Bullet perpetuals. Prefer Cursor / Cursor CLI; Claude remains fully
+supported.
 
 ## Build and test
 
@@ -29,12 +31,18 @@ just ci              # fmt, clippy -D warnings, tests, build
   [SDK cheat sheet](docs/SDK.md),
   [running the bot with Docker](docs/DEPLOY.md), the bot's [HTTP API](docs/API.md) and
   [sign requests and venue keys](docs/AUTH.md) (the docs a bot serves link these three: never move
-  them). Setting a bot up is the guide Claude follows,
-  `DEPLOY-WITH-CLAUDE.md` (the README's button links its raw URL on `main`: never move it).
-- `skills/bullet-wasm-plugin/SKILL.md`: building and installing a plugin in Claude Code (the README's
-  button links its raw URL on `main`). Keep it in step with the build. The bot links this path:
-  never move it. `.github/workflows/ci.yml` also publishes a fork's plugins as a `plugins-<commit>`
-  release on each push to its `main`; the guides don't send anyone there.
+  them). Setting a bot up: **Cursor default** is `DEPLOY-WITH-CURSOR.md` (never move it; site/README
+  link it). Claude's guide remains `DEPLOY-WITH-CLAUDE.md` (never move it; Claude CTAs still link it).
+- `skills/bullet-wasm-plugin-cursor/SKILL.md`: building and installing a plugin in Cursor / Cursor CLI
+  (default). Keep it in step with the Claude skill and the build. Never move it once linked from the site.
+- `skills/bullet-wasm-plugin/SKILL.md`: building and installing a plugin in Claude Code (second
+  option). Keep it in step with the build. The bot / Claude CTAs link this path: never move it.
+  `.github/workflows/ci.yml` also publishes a fork's plugins as a `plugins-<commit>` release on each
+  push to its `main`; the guides don't send anyone there.
+- `.cursor/rules/solis-bot-starter.mdc`, `.cursor/mcp.json.example`, `.cursorignore`: Cursor config
+  templates. Never commit a filled `.cursor/mcp.json` with a real host/token if the repo is public.
+- `docs/cursor-default-plan.md`: living plan (Cursor default, Solis branding, strategies, Render).
+  Prefer this path in this fork (not `solis-ag/3_other-docs/`).
 
 - A backup download page (an artifact) uses the `downloads` capability, never a `data:` link: see
   `docs/MAKE-A-STRATEGY.md`. The zip is attached in the chat first.
@@ -66,5 +74,6 @@ they can: the one thing to do comes first.
 
 - Paper first. Never set a strategy live for the owner: going live is the owner's signed change.
 - The owner signs every plugin's hash before it runs. Show them the hash `just build` printed.
-- Never ask for, accept, store or print a private key or seed phrase. The bot makes its own keys.
-- Never commit keys, tokens, `.env` files or a bot's URL.
+- Never ask for, accept, store or print a private key, seed phrase, OAuth/device token, Railway/Render
+  key or `.env` contents. The bot makes its own keys.
+- Never commit keys, tokens, `.env` files, filled MCP configs with real hosts, or a private claim URL.
